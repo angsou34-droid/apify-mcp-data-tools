@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "apify-data-tools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@apify/actors-mcp-server",
+        "--actors",
+        "forbearing_alchemy/polymarket-prediction-markets-scraper,forbearing_alchemy/ycombinator-startup-directory-scraper,forbearing_alchemy/sec-edgar-filing-extractor,forbearing_alchemy/ecom-store-tech-auditor,forbearing_alchemy/b2b-company-contact-enricher,forbearing_alchemy/website-seo-schema-auditor,forbearing_alchemy/saas-pricing-changelog-monitor,forbearing_alchemy/domain-dns-ssl-email-security-auditor,forbearing_alchemy/rss-podcast-newsletter-feed-extractor,forbearing_alchemy/github-repo-health-release-auditor"
+      ],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}

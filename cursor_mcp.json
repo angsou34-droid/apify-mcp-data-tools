@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "apify-data-tools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@apify/actors-mcp-server",
+        "--actors",
+        "forbearing_alchemy/polymarket-prediction-markets-scraper,forbearing_alchemy/ycombinator-startup-directory-scraper,forbearing_alchemy/sec-edgar-filing-extractor,forbearing_alchemy/ecom-store-tech-auditor,forbearing_alchemy/b2b-company-contact-enricher"
+      ],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}
