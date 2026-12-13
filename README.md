@@ -71,8 +71,26 @@ Copy [`claude_desktop_config.json`](./claude_desktop_config.json) and insert you
 }
 ```
 
-### 2. Cursor (`.cursor/mcp.json`)
+### 2. Run Locally as a Native Python MCP Server (`mcp_server.py`)
+Prefer running a lightweight local stdio MCP server directly with Claude Desktop or Cursor?
+
+```bash
+pip install -r requirements.txt
+export APIFY_TOKEN="YOUR_APIFY_API_TOKEN"
+python mcp_server.py
+```
+
+### 3. Cursor (`.cursor/mcp.json`)
 See [`cursor_mcp.json`](./cursor_mcp.json) — drop it into your project root and restart Cursor MCP servers.
+
+---
+
+## 1-Click n8n Automation Workflow Templates
+
+Import these ready-to-run JSON workflows directly into **n8n** (*Workflows -> Import from File*) and set `APIFY_TOKEN`:
+
+- **SEC Form 4 Executive Insider Buy Alerts (12h Schedule -> Filter Code `P` -> Slack/Telegram)**: [`n8n-templates/sec-form4-insider-trading-alerts.json`](./n8n-templates/sec-form4-insider-trading-alerts.json)
+- **Polymarket vs. Kalshi Live Odds Monitor (6h Parallel Fetch -> Merge)**: [`n8n-templates/polymarket-kalshi-odds-arbitrage-monitor.json`](./n8n-templates/polymarket-kalshi-odds-arbitrage-monitor.json)
 
 ---
 
