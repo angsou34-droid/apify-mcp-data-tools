@@ -1,32 +1,56 @@
-# Apify MCP Data Tools — Ready-to-Run Live Web Data for Claude, Cursor, OpenAI & n8n
+# Apify MCP Data Tools — 21 Production-Ready Official-API & Pure-HTTP Tools for Claude, Cursor, OpenAI & n8n
 
-A curated starter kit of **10 fast, zero-maintenance, official-API & pure-HTTP Apify MCP tools** designed specifically for AI Agents (**Claude Desktop, Cursor, Windsurf, OpenAI Agents, LangGraph**) and automation workflows (**n8n, Make.com, Clay**).
+A production suite of **21 fast, zero-maintenance, official-API & pure-HTTP Apify MCP tools** built for AI Agents (**Claude Desktop, Cursor, Windsurf, OpenAI Agents, LangGraph**) and automation workflows (**n8n, Make.com, Clay**).
 
-Every tool below runs in **2–4 seconds**, requires **zero login cookies**, returns clean compact JSON built for LLM context windows, and uses transparent **Pay-Per-Event** pricing (no wasted monthly subscriptions).
+Every tool below runs on **official public REST/XML APIs or clean HTTP** (zero login cookies, zero fragile browser scraping), returns compact structured JSON tailored for LLM context windows, maintains **100% live run reliability**, and uses transparent **Pay-Per-Event** pricing.
 
 ---
 
-## Available MCP Tools (10 Live Endpoints)
+## Available MCP Tools (21 Live Commercial Endpoints)
 
+### 1. U.S. Government, Federal Contracts & Regulatory Compliance (Official Gov APIs)
 | Category | Tool Name | What It Extracts | Apify Store / MCP Link |
 | :--- | :--- | :--- | :--- |
-| **Prediction Markets** | **Polymarket Scraper** | Live Yes/No odds, 24h & total USD volume, liquidity & end dates via Gamma API | [Run / Connect MCP](https://apify.com/forbearing_alchemy/polymarket-prediction-markets-scraper) |
-| **Startup Leads / VC** | **Y Combinator Companies Scraper** | 5,000+ YC startups filtered by batch (`W26`, `S25`, `W25`), industry, keyword & hiring status | [Run / Connect MCP](https://apify.com/forbearing_alchemy/ycombinator-startup-directory-scraper) |
-| **Wall Street / Finance** | **SEC EDGAR Filings Scraper** | Official US SEC `10-K`, `10-Q`, `8-K` archive links & structured US-GAAP metrics (Revenue, Net Income, Cash, EPS) | [Run / Connect MCP](https://apify.com/forbearing_alchemy/sec-edgar-filing-extractor) |
-| **E-Commerce Intel** | **Shopify Store Scraper** | Platform detection, 30+ apps (Klaviyo, Meta Pixel, Gorgias, BNPL), live SKU pricing stats & free-shipping thresholds | [Run / Connect MCP](https://apify.com/forbearing_alchemy/ecom-store-tech-auditor) |
-| **B2B Lead Gen** | **Website Email & Contact Scraper** | Categorized business emails (`sales`/`support`), phone numbers, LinkedIn & CRM signals from domain + `/contact` | [Run / Connect MCP](https://apify.com/forbearing_alchemy/b2b-company-contact-enricher) |
-| **Technical SEO & GEO** | **SEO Audit & llms.txt Checker** | 404 broken links, meta tags, H1s, JSON-LD Schema.org, `robots.txt` AI bot blocks (`GPTBot`/`ClaudeBot`) & `/llms.txt` | [Run / Connect MCP](https://apify.com/forbearing_alchemy/website-seo-schema-auditor) |
+| **GovCon / B2B** | **USAspending.gov Scraper** | U.S. Federal government contracts, defense awards & grants (recipient, USD value, agency, NAICS, dates) | [Run / Connect MCP](https://apify.com/forbearing_alchemy/usaspending-federal-contracts-scraper) |
+| **Medical / Food** | **OpenFDA Recalls Scraper** | Official U.S. FDA Class I, II & III drug, medical device & food enforcement recalls | [Run / Connect MCP](https://apify.com/forbearing_alchemy/openfda-drug-food-recalls-scraper) |
+| **E-Com Safety** | **US CPSC Recalls Scraper** | Official U.S. CPSC consumer product recalls, hazards, UPCs, affected units, retailers & remedies | [Run / Connect MCP](https://apify.com/forbearing_alchemy/cpsc-consumer-product-recalls-scraper) |
+
+### 2. Wall Street, Prediction Markets & DeFi Intelligence
+| Category | Tool Name | What It Extracts | Apify Store / MCP Link |
+| :--- | :--- | :--- | :--- |
+| **Insider Trading** | **SEC Form 4 Scraper** | Live U.S. SEC EDGAR Form 4 CEO/CFO insider buys (`P`), sales (`S`), share counts & USD values | [Run / Connect MCP](https://apify.com/forbearing_alchemy/sec-form4-insider-trading-tracker) |
+| **SEC Financials** | **SEC EDGAR Filings Scraper** | Official U.S. SEC `10-K`, `10-Q`, `8-K` archive links & structured US-GAAP financial facts | [Run / Connect MCP](https://apify.com/forbearing_alchemy/sec-edgar-filing-extractor) |
+| **Prediction Markets** | **Polymarket Scraper** | Live Yes/No odds, 24h & total USD volume, liquidity & 1-day price shifts via Gamma API | [Run / Connect MCP](https://apify.com/forbearing_alchemy/polymarket-prediction-markets-scraper) |
+| **Regulated Odds** | **Kalshi Scraper** | Live CFTC-regulated Kalshi event markets, Yes/No bid-ask spreads, volume & open interest | [Run / Connect MCP](https://apify.com/forbearing_alchemy/kalshi-prediction-markets-scraper) |
+| **DeFi / Crypto** | **DeFiLlama TVL & Yields Scraper** | Live DeFi protocol TVL, 1d/7d capital flows, chain rankings & top APY yield pools | [Run / Connect MCP](https://apify.com/forbearing_alchemy/defillama-tvl-yields-scraper) |
+
+### 3. Startup Deal Sourcing, Jobs, Apps & Developer Velocity
+| Category | Tool Name | What It Extracts | Apify Store / MCP Link |
+| :--- | :--- | :--- | :--- |
+| **Startup Leads / VC** | **Y Combinator Companies Scraper** | 5,000+ YC startups filtered by batch, industry, keyword & active hiring status | [Run / Connect MCP](https://apify.com/forbearing_alchemy/ycombinator-startup-directory-scraper) |
+| **AI / MCP Velocity** | **GitHub Trending AI & MCP Scraper** | Breakout GitHub repositories ranked by `starsPerDay` growth velocity, language & topic | [Run / Connect MCP](https://apify.com/forbearing_alchemy/github-trending-mcp-velocity-tracker) |
+| **AppSec / OSS** | **NPM & PyPI Downloads & OSV CVEs** | Official weekly/monthly package downloads, licenses, maintainers & Google OSV.dev CVEs | [Run / Connect MCP](https://apify.com/forbearing_alchemy/npm-pypi-package-stats-advisory-scraper) |
+| **Open Source / Dev** | **GitHub Repository Health Scraper** | Stars, forks, SPDX license compliance, latest release notes & Maintenance Health Score | [Run / Connect MCP](https://apify.com/forbearing_alchemy/github-repo-health-release-auditor) |
+| **Tech Launches** | **Hacker News Scraper** | Live Top Stories, Show HN startup launches & YC hiring jobs via official Firebase API | [Run / Connect MCP](https://apify.com/forbearing_alchemy/hacker-news-jobs-launches-scraper) |
+| **Mobile Apps** | **Apple App Store Reviews Scraper** | App ratings, metadata & user reviews filtered by app ID and country storefront | [Run / Connect MCP](https://apify.com/forbearing_alchemy/apple-app-store-reviews-scraper) |
+| **Remote Hiring** | **RemoteOK Tech Jobs Scraper** | Live remote engineering/AI jobs with USD salary ranges, company names, tags & apply URLs | [Run / Connect MCP](https://apify.com/forbearing_alchemy/remoteok-tech-jobs-scraper) |
+
+### 4. E-Commerce, SaaS Competitive Intel, SEO & B2B Enrichment
+| Category | Tool Name | What It Extracts | Apify Store / MCP Link |
+| :--- | :--- | :--- | :--- |
+| **E-Commerce Intel** | **Shopify Store Scraper** | Platform detection, 30+ apps (Klaviyo, Meta Pixel, Gorgias, BNPL), live SKU pricing & offers | [Run / Connect MCP](https://apify.com/forbearing_alchemy/ecom-store-tech-auditor) |
+| **B2B Lead Gen** | **Website Email & Contact Scraper** | Categorized business emails (`sales`/`support`), phone numbers, LinkedIn & CRM signals | [Run / Connect MCP](https://apify.com/forbearing_alchemy/b2b-company-contact-enricher) |
+| **Technical SEO & GEO** | **SEO Audit & llms.txt Checker** | 404 broken links, meta tags, JSON-LD Schema.org, AI bot `robots.txt` rules & `/llms.txt` | [Run / Connect MCP](https://apify.com/forbearing_alchemy/website-seo-schema-auditor) |
 | **Competitive Intel** | **SaaS Pricing Page Monitor** | Pricing tiers, currencies, seat/usage billing flags & SHA-256 change-detection hashes | [Run / Connect MCP](https://apify.com/forbearing_alchemy/saas-pricing-changelog-monitor) |
-| **Email Security / DNS** | **SPF, DMARC, MX & SSL Checker** | Mail provider (`Google Workspace`/`M365`), SPF strictness, DMARC policy & live SSL expiry days | [Run / Connect MCP](https://apify.com/forbearing_alchemy/domain-dns-ssl-email-security-auditor) |
-| **News & Podcasts** | **Substack, Podcast & RSS Scraper** | Clean articles, Substack issues, podcast MP3 audio URLs & keyword-filtered RSS/Atom entries | [Run / Connect MCP](https://apify.com/forbearing_alchemy/rss-podcast-newsletter-feed-extractor) |
-| **Open Source / Dev** | **GitHub Repository Scraper** | Stars, forks, SPDX license compliance, latest release notes & Maintenance Health Score (0–100) | [Run / Connect MCP](https://apify.com/forbearing_alchemy/github-repo-health-release-auditor) |
+| **Email Security / DNS** | **SPF, DMARC, MX & SSL Checker** | Mail provider (`Google Workspace`/`M365`), SPF strictness, DMARC policy & SSL expiry days | [Run / Connect MCP](https://apify.com/forbearing_alchemy/domain-dns-ssl-email-security-auditor) |
+| **News & Podcasts** | **Substack, Podcast & RSS Scraper** | Clean articles, Substack issues, podcast MP3 audio URLs & keyword-filtered RSS/Atom feeds | [Run / Connect MCP](https://apify.com/forbearing_alchemy/rss-podcast-newsletter-feed-extractor) |
 
 ---
 
 ## 5-Second MCP Setup (Claude Desktop & Cursor)
 
 ### 1. Claude Desktop (`claude_desktop_config.json`)
-Copy [`claude_desktop_config.json`](./claude_desktop_config.json) and insert your free Apify API token:
+Copy [`claude_desktop_config.json`](./claude_desktop_config.json) and insert your free Apify API token (add any of the 21 `forbearing_alchemy/*` slugs above):
 
 ```json
 {
@@ -37,7 +61,7 @@ Copy [`claude_desktop_config.json`](./claude_desktop_config.json) and insert you
         "-y",
         "@apify/actors-mcp-server",
         "--actors",
-        "forbearing_alchemy/polymarket-prediction-markets-scraper,forbearing_alchemy/ycombinator-startup-directory-scraper,forbearing_alchemy/sec-edgar-filing-extractor,forbearing_alchemy/ecom-store-tech-auditor,forbearing_alchemy/b2b-company-contact-enricher,forbearing_alchemy/website-seo-schema-auditor"
+        "forbearing_alchemy/usaspending-federal-contracts-scraper,forbearing_alchemy/sec-form4-insider-trading-tracker,forbearing_alchemy/polymarket-prediction-markets-scraper,forbearing_alchemy/kalshi-prediction-markets-scraper,forbearing_alchemy/ycombinator-startup-directory-scraper,forbearing_alchemy/ecom-store-tech-auditor"
       ],
       "env": {
         "APIFY_TOKEN": "YOUR_APIFY_API_TOKEN"
@@ -68,10 +92,11 @@ python polymarket_odds_agent.py
 
 ## Popular Example Prompts Once Connected via MCP
 
-- *"Pull the top 20 active Polymarket prediction markets with >$100k volume and highlight markets that moved most in the last 24 hours."*
-- *"Find 50 active Y Combinator AI startups currently hiring, then extract their public sales emails and LinkedIn URLs."*
-- *"Get the latest 10-K and 8-K SEC filings plus annual Revenue and Operating Cash Flow for AAPL, NVDA, and MSFT."*
-- *"Audit these 10 Shopify competitor domains for Klaviyo, Meta Pixel, BNPL apps, median SKU price, and free-shipping threshold."*
+- *"Pull the top 20 U.S. Federal cybersecurity contracts over $100k from USAspending.gov and rank the prime contractors."*
+- *"Check latest SEC Form 4 executive buys & sales for NVDA, AAPL, and MSFT and highlight any C-suite open-market purchases."*
+- *"Compare live Polymarket vs. Kalshi probabilities on Fed rate cuts and flag any odds spread above 3 percentage points."*
+- *"Scan recent U.S. CPSC lithium battery recalls and FDA Class I food recalls from the last 6 months for brand compliance risk."*
+- *"Find the fastest-growing MCP GitHub repos created in the last 60 days ranked by stars per day, plus audit `openai` and `langchain` NPM downloads & OSV CVEs."*
 
 ---
 
