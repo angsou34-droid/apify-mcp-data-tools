@@ -1,0 +1,133 @@
+{
+  "name": "SEC Form 4 Executive Insider Buying Alerts (Apify MCP)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 12
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger-1",
+      "name": "Every 12 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/forbearing_alchemy~sec-form4-insider-trading-tracker/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"tickers\": [\"NVDA\", \"AAPL\", \"MSFT\", \"TSLA\", \"META\"],\n  \"maxFilingsPerCompany\": 5,\n  \"transactionCodes\": [\"P\", \"S\"]\n}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "apify-sec-form4-node",
+      "name": "Fetch Live SEC Form 4 Filings (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.primaryTransactionCode }}",
+              "rightValue": "P",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        }
+      },
+      "id": "filter-open-market-buys",
+      "name": "Filter Open-Market Buys (Code P)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "alert-msg",
+              "name": "alertMessage",
+              "value": "={{ 'SEC Form 4 Insider Buy: ' + $json.ticker + ' | ' + $json.insiderName + ' (' + $json.insiderTitle + ') bought ' + $json.totalShares + ' shares (~$' + $json.totalValueUsd + ') on ' + $json.filingDate + ' — ' + $json.secFilingUrl }}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "format-alert",
+      "name": "Format Slack / Telegram Alert",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [960, 220]
+    }
+  ],
+  "connections": {
+    "Every 12 Hours": {
+      "main": [
+        [
+          {
+            "node": "Fetch Live SEC Form 4 Filings (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Live SEC Form 4 Filings (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Filter Open-Market Buys (Code P)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Open-Market Buys (Code P)": {
+      "main": [
+        [
+          {
+            "node": "Format Slack / Telegram Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
