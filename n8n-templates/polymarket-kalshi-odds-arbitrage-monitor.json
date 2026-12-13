@@ -1,0 +1,131 @@
+{
+  "name": "Polymarket vs Kalshi Live Prediction Market Odds Monitor (Apify MCP)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger-odds",
+      "name": "Every 6 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/forbearing_alchemy~polymarket-prediction-markets-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"searchQuery\": \"Fed\",\n  \"activeOnly\": true,\n  \"maxMarkets\": 20,\n  \"minVolumeUsd\": 10000\n}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "apify-polymarket-node",
+      "name": "Fetch Polymarket Live Odds (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/forbearing_alchemy~kalshi-prediction-markets-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"searchQuery\": \"Fed\",\n  \"status\": \"open\",\n  \"maxMarkets\": 20,\n  \"minVolume\": 0\n}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "apify-kalshi-node",
+      "name": "Fetch Kalshi Regulated Odds (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 420]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "merge-odds-node",
+      "name": "Merge Polymarket & Kalshi Markets",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [740, 320]
+    }
+  ],
+  "connections": {
+    "Every 6 Hours": {
+      "main": [
+        [
+          {
+            "node": "Fetch Polymarket Live Odds (Apify)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Kalshi Regulated Odds (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Polymarket Live Odds (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Merge Polymarket & Kalshi Markets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Kalshi Regulated Odds (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Merge Polymarket & Kalshi Markets",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
